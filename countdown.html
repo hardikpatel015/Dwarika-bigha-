@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coming Soon</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+        body {
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            text-align: center;
+        }
+        .container {
+            max-width: 600px;
+            padding: 20px;
+        }
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+        }
+        p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            opacity: 0.8;
+        }
+        .countdown {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+        .box {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 10px;
+            min-width: 90px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .box span {
+            display: block;
+            font-size: 2.5rem;
+            font-weight: bold;
+        }
+        .box label {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            opacity: 0.7;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Coming Soon</h1>
+        <p>हमारी नई सर्विस या नोटिस बहुत जल्द लाइव होने वाली है। जुड़े रहें!</p>
+        
+        <div class="countdown">
+            <div class="box">
+                <span id="days">00</span>
+                <label>Days</label>
+            </div>
+            <div class="box">
+                <span id="hours">00</span>
+                <label>Hours</label>
+            </div>
+            <div class="box">
+                <span id="minutes">00</span>
+                <label>Mins</label>
+            </div>
+            <div class="box">
+                <span id="seconds">00</span>
+                <label>Secs</label>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // आज की तारीख से ठीक 2 महीने आगे की तारीख ऑटोमैटिक सेट करने के लिए
+        const targetDate = new Date();
+        targetDate.setMonth(targetDate.getMonth() + 2);
+
+        const countdownFunction = setInterval(() => {
+            const now = new Date().getTime();
+            const difference = targetDate - now;
+
+            // Time calculations for days, hours, minutes and seconds
+            const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((difference % (1000 * 60)) / 1000);
+
+            // Display the result in the elements
+            document.getElementById("days").innerText = days < 10 ? "0" + days : days;
+            document.getElementById("hours").innerText = hours < 10 ? "0" + hours : hours;
+            document.getElementById("minutes").innerText = minutes < 10 ? "0" + minutes : minutes;
+            document.getElementById("seconds").innerText = seconds < 10 ? "0" + seconds : seconds;
+
+            // If the countdown is finished
+            if (difference < 0) {
+                clearInterval(countdownFunction);
+                document.querySelector(".container").innerHTML = "<h1>We are Live Now!</h1>";
+            }
+        }, 1000);
+    </script>
+
+</body>
+</html>

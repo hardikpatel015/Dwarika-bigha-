@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Official Dwarika Bigha</title>
+
+    <style>
+        /* Preloader Styles */
+        #preloader {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-color: #0f172a;
+            display: flex; flex-direction: column;
+            justify-content: center; align-items: center;
+            z-index: 9999;
+            font-family: sans-serif;
+        }
+        .house-container {
+            width: 160px; height: 160px;
+            display: flex; justify-content: center; align-items: center;
+            animation: pulseInOut 2.5s ease-in-out infinite;
+        }
+        .house-path {
+            stroke: #4ade80; stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; fill: none;
+            stroke-dasharray: 1000; stroke-dashoffset: 1000;
+            animation: drawAndErase 5s ease-in-out infinite;
+        }
+        @keyframes drawAndErase {
+            0% { stroke-dashoffset: 1000; }
+            45% { stroke-dashoffset: 0; }
+            55% { stroke-dashoffset: 0; }
+            100% { stroke-dashoffset: 1000; }
+        }
+        @keyframes pulseInOut {
+            0%, 100% { transform: scale(0.9); filter: drop-shadow(0 0 10px rgba(74, 222, 128, 0.3)); }
+            50% { transform: scale(1.1); filter: drop-shadow(0 0 25px rgba(74, 222, 128, 0.7)); }
+        }
+        .status-container { text-align: center; margin-top: 30px; }
+        .percentage { font-size: 32px; font-weight: bold; color: #ffffff; margin-bottom: 10px; }
+        .loading-text { font-size: 18px; color: #cbd5e1; letter-spacing: 2px; }
+
+        /* Language Toggle Button Style */
+        .lang-switch-container {
+            text-align: right;
+            padding: 15px 20px;
+            background: #f1f5f9;
+        }
+        .lang-btn {
+            background-color: #4ade80;
+            color: #0f172a;
+            border: none;
+            padding: 8px 16px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: 0.3s;
+        }
+        .lang-btn:hover {
+            background-color: #22c55e;
+            color: white;
+        }
+
+        /* Floating WhatsApp */
+        .whatsapp_float{
+            position:fixed;
+            bottom:40px;
+            right:20px;
+            z-index: 999;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="preloader">
+        <div class="house-container">
+            <svg viewBox="0 0 100 100" width="100%" height="100%">
+                <path class="house-path" d="M20,90 L20,50 L50,20 L80,50 L80,90 Z M20,50 L80,50 M40,90 L40,65 L60,65 L60,90 M45,35 L45,25 L55,25 L55,40" />
+            </svg>
+        </div>
+        <div class="status-container">
+            <div class="percentage" id="count">0%</div>
+            <div class="loading-text">Our website is loading...</div>
+        </div>
+    </div>
+
+    <div class="lang-switch-container">
+        <button class="lang-btn" id="langBtn" onclick="toggleLanguage()">English</button>
+    </div>
+
+    <div style="text-align:center; margin-top: 20px;">
+        <img src="logo gao.png" style="width:150px; height:auto;" alt="Logo">
+    </div>
+
+    <div style="text-align:center; margin-top: 40px;">
+        <a id="nav-home" style="padding-right: 20px;" href="dwarika bigha.html">होम</a>
+        <a id="nav-notice" style="padding-right: 20px;" href="countdown.html">सूचना</a>
+        <a id="nav-weather" style="padding-right: 20px;" href="weather.html">मौसम</a>
+        <a id="nav-location" style="padding-right: 20px;" href="location.html">लोकेशन</a>
+        <a id="nav-about" style="padding-right: 20px;" href="about.html">हमारे बारे में</a>
+    </div>
+
+    <h1 id="main-heading" style="font-size:50px;text-align:center;">हमारे गाँव की वेबसाइट पर आपका स्वागत है</h1>
+
+    <marquee id="marquee-text" bgcolor="red" style="color: white; font-size: 20px; padding: 5px;">
+        🏡 द्वारिका बीघा में आपका हार्दिक स्वागत है 🌿 | 🧡 हमारा गाँव • हमारी पहचान • हमारा गौरव | 🏠 परंपरा 🤝 प्रगति 📈 और अपनत्व का संगम | 🙏 आइए जानिए हमारे गाँव की 📜 संस्कृति, 🏛️ इतिहास और 🚜 विकास की कहानी | 🌾 स्वच्छ • सुंदर • विकसित द्वारika बीघा की ओर एक कदम | 🌳 जहाँ प्रकृति और समुदाय मिलकर एक सुंदर भविष्य बनाते हैं ✨
+    </marquee>
+
+    <p id="main-para" style="font-size:20px;text-align:center;line-height: 30px;margin-bottom: 50px; padding: 0 20px;">
+        द्वारिका बीघा सिर्फ एक गाँव नहीं है—यह संस्कृति, परंपराओं, मूल्यों और सामुदायिक भावना से समृद्ध स्थान है। यह वेबसाइट द्वारिका बीघा की पहचान और विरासत का प्रतिनिधित्व करने के साथ-साथ लोगों को गाँव और उसके विकास की जानकारी से जोड़ने के लिए बनाई गई है।<br><br>
+        यहाँ आप इतिहास, स्थानीय जीवन शैली, महत्वपूर्ण स्थानों, परंपराओं और दैनिक जीवन की खोज कर सकते हैं जो द्वारिका बीघा को विशेष बनाते हैं। यह गाँव अपनी जड़ों से जुड़े रहते हुए एकजुटता की ताकत, संस्कृति के प्रति सम्मान और प्रगति के दृष्टिकोण को दर्शाता है।
+    </p>
+
+    <div style="text-align:center;">
+        <a id="read-more-btn" style="font-size:20px; background-color: red; padding: 15px 35px; color: white; text-decoration: none;" href="detail information">और पढ़ें</a>
+    </div>
+
+    <hr style="width: 60%; margin-top: 40px;">
+
+    <h1 id="heading-images" style="font-size:45px;text-align:center;">हाल ही में अपलोड की गई तस्वीरें</h1>
+    <div style="text-align: center;">
+        <img style="width: 150px; margin: 10px;" src="wp-content/uploads/sun-birds.jpg" alt="Img">
+        <img style="width: 150px; margin: 10px;" src="wp-content/uploads/sun-birds.jpg" alt="Img">
+        <img style="width: 150px; margin: 10px;" src="wp-content/uploads/sun-birds.jpg" alt="Img">
+    </div>
+
+    <h1 id="heading-videos" style="font-size:45px;text-align:center;">हाल ही में अपलोड किए गए वीडियो</h1>
+    <div style="text-align:center;">
+        <video style="width: 250px; margin: 10px;" src="yourvideo.mp4" controls></video>
+        <video style="width: 250px; margin: 10px;" src="yourvideo.mp4" controls></video>
+        <video style="width: 250px; margin: 10px;" src="yourvideo.mp4" controls></video>
+    </div>
+
+    <div class="whatsapp_float">
+        <a href="https://wa.me/919279078403" target="_blank">
+            <img src='wh logo.avif' width="50px" class="whatsapp_float_btn" alt="WhatsApp">
+        </a>
+    </div> 
+
+    <script>
+        // --- Preloader Script ---
+        const countElement = document.getElementById('count');
+        const preloader = document.getElementById('preloader');
+        let counter = 0;
+
+        const updateCounter = () => {
+            if (counter <= 100) {
+                countElement.innerHTML = counter + "%";
+                counter++;
+                setTimeout(updateCounter, 20); 
+            } else {
+                preloader.style.transition = 'opacity 0.6s ease';
+                preloader.style.opacity = '0';
+                setTimeout(() => {
+                    preloader.style.display = 'none';
+                }, 600);
+            }
+        };
+        window.addEventListener('DOMContentLoaded', updateCounter);
+
+
+        // --- Language Switcher Script ---
+        let currentLang = 'hi'; // Shuruat me website Hindi me khulegi
+
+        const languages = {
+            hi: {
+                btnText: "English",
+                navHome: "होम",
+                navNotice: "सूचना",
+                navWeather: "मौसम",
+                navLocation: "लोकेशन",
+                navAbout: "हमारे बारे में",
+                mainHeading: "हमारे गाँव की वेबसाइट पर आपका स्वागत है",
+                marquee: "🏡 द्वारिका बीघा में आपका हार्दिक स्वागत है 🌿 | 🧡 हमारा गाँव • हमारी पहचान • हमारा गौरव | 🏠 परंपरा 🤝 प्रगति 📈 और अपनत्व का संगम | 🙏 आइए जानिए हमारे गाँव की 📜 संस्कृति, 🏛️ इतिहास और 🚜 विकास की कहानी | 🌾 स्वच्छ • सुंदर • विकसित द्वारिका बीघा की ओर एक कदम | 🌳 जहाँ प्रकृति और समुदाय मिलकर एक सुंदर भविष्य बनाते हैं ✨",
+                mainPara: "द्वारिका बीघा सिर्फ एक गाँव नहीं है—यह संस्कृति, परंपराओं, मूल्यों और सामुदायिक भावना से समृद्ध स्थान है। यह वेबसाइट द्वारिका बीघा की पहचान और विरासत का प्रतिनिधित्व करने के साथ-साथ लोगों को गाँव और उसके विकास की जानकारी से जोड़ने के लिए बनाई गई है।<br><br>यहाँ आप इतिहास, स्थानीय जीवन शैली, महत्वपूर्ण स्थानों, परंपराओं और दैनिक जीवन की खोज कर सकते हैं जो द्वारिका बीघा को विशेष बनाते हैं। यह गाँव अपनी जड़ों से जुड़े रहते हुए एकजुटता की ताकत, संस्कृति के प्रति सम्मान और प्रगति के दृष्टिकोण को दर्शाता है।",
+                readMore: "और पढ़ें",
+                headingImages: "हाल ही में अपलोड की गई तस्वीरें",
+                headingVideos: "हाल ही में अपलोड किए गए वीडियो"
+            },
+            en: {
+                btnText: "हिंदी",
+                navHome: "Home",
+                navNotice: "Notice",
+                navWeather: "Weather",
+                navLocation: "Location",
+                navAbout: "About",
+                mainHeading: "WELCOME TO OUR VILLAGE WEBSITE",
+                marquee: "🏡 Welcome to Dwarika Bigha 🌿 | 🧡 Our Village • Our Identity • Our Pride | 🏠 Blend of Tradition 🤝 Progress 📈 and Togetherness | 🙏 Come explore our culture 📜, history 🏛️, and development story 🚜 | 🌾 A step towards Clean • Beautiful • Developed Dwarika Bigha | 🌳 Where nature and community build a beautiful future ✨",
+                mainPara: "Dwarika Bigha is more than just a village—it is a place rich in culture, traditions, values, and community spirit. This website has been created to represent the identity and heritage of Dwarika Bigha while connecting people with information about the village and its development.<br><br>Here, you can explore the history, local lifestyle, important places, traditions, and everyday life that make Dwarika Bigha special. The village reflects the strength of togetherness, respect for culture, and a vision for progress while staying connected to its roots.",
+                readMore: "READ MORE",
+                headingImages: "Recently uploaded images",
+                headingVideos: "Recently uploaded videos"
+            }
+        };
+
+        function toggleLanguage() {
+            if (currentLang === 'hi') {
+                currentLang = 'en';
+            } else {
+                currentLang = 'hi';
+            }
+
+            // UI Elements ko update karna
+            document.getElementById('langBtn').innerText = languages[currentLang].btnText;
+            document.getElementById('nav-home').innerText = languages[currentLang].navHome;
+            document.getElementById('nav-notice').innerText = languages[currentLang].navNotice;
+            document.getElementById('nav-weather').innerText = languages[currentLang].navWeather;
+            document.getElementById('nav-location').innerText = languages[currentLang].navLocation;
+            document.getElementById('nav-about').innerText = languages[currentLang].navAbout;
+            document.getElementById('main-heading').innerText = languages[currentLang].mainHeading;
+            document.getElementById('marquee-text').innerText = languages[currentLang].marquee;
+            document.getElementById('main-para').innerHTML = languages[currentLang].mainPara;
+            document.getElementById('read-more-btn').innerText = languages[currentLang].readMore;
+            document.getElementById('heading-images').innerText = languages[currentLang].headingImages;
+            document.getElementById('heading-videos').innerText = languages[currentLang].headingVideos;
+        }
+    </script>
+</body>
+</html>
+
+
+
+
+hello my name is patel ji

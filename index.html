@@ -1,0 +1,506 @@
+<div id="preloader">
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dwarika Bigha .fun</title>
+
+    <style>
+        #preloader {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-color: #0f172a;
+            display: flex; flex-direction: column;
+            justify-content: center; align-items: center;
+            z-index: 9999;
+            font-family: sans-serif;
+        }
+        .house-container {
+            width: 160px; height: 160px;
+            display: flex; justify-content: center; align-items: center;
+            animation: pulseInOut 2.5s ease-in-out infinite;
+        }
+        .house-path {
+            stroke: #4ade80; stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; fill: none;
+            stroke-dasharray: 1000; stroke-dashoffset: 1000;
+            animation: drawAndErase 5s ease-in-out infinite;
+        }
+        @keyframes drawAndErase {
+            0% { stroke-dashoffset: 1000; }
+            45% { stroke-dashoffset: 0; }
+            55% { stroke-dashoffset: 0; }
+            100% { stroke-dashoffset: 1000; }
+        }
+        @keyframes pulseInOut {
+            0%, 100% { transform: scale(0.9); filter: drop-shadow(0 0 10px rgba(74, 222, 128, 0.3)); }
+            50% { transform: scale(1.1); filter: drop-shadow(0 0 25px rgba(74, 222, 128, 0.7)); }
+        }
+        .status-container { text-align: center; margin-top: 30px; }
+        .percentage { font-size: 32px; font-weight: bold; color: #ffffff; margin-bottom: 10px; }
+        .loading-text { font-size: 18px; color: #cbd5e1; letter-spacing: 2px; }
+    </style>
+
+</head>
+<body>
+    <header>
+
+     <style>header{
+    width: 100%;
+    height: 100vh;
+    background: url('bg2.jfif');
+    background-size: cover;
+    position: relative;
+}
+</style>
+
+    <div id="preloader">
+        <div class="house-container">
+            <svg viewBox="0 0 100 100" width="100%" height="100%">
+                <path class="house-path" d="M20,90 L20,50 L50,20 L80,50 L80,90 Z M20,50 L80,50 M40,90 L40,65 L60,65 L60,90 M45,35 L45,25 L55,25 L55,40" />
+            </svg>
+        </div>
+        <div class="status-container">
+            <div class="percentage" id="count">0%</div>
+            <div class="loading-text">Our website is loading...</div>
+        </div>
+    </div>
+
+
+    <div>
+        <h1>मेरी वेबसाइट का कंटेंट</h1>
+        <p>यहाँ आपकी पुरानी बनाई हुई वेबसाइट की सभी चीजें रहेंगी...</p>
+    </div>
+    <script>
+        const countElement = document.getElementById('count');
+        const preloader = document.getElementById('preloader');
+        let counter = 0;
+
+        const updateCounter = () => {
+            if (counter <= 100) {
+                countElement.innerHTML = counter + "%";
+                counter++;
+                setTimeout(updateCounter, 35); 
+            } else {
+                preloader.style.transition = 'opacity 0.6s ease';
+                preloader.style.opacity = '0';
+                setTimeout(() => {
+                    preloader.style.display = 'none';
+                }, 600);
+            }
+        };
+        window.addEventListener('DOMContentLoaded', updateCounter);
+    </script>
+</header>
+</body>
+</html>
+</div>
+
+
+
+<div style="text-align:center; margin-top: 40px;">
+<img src="log.png" style="width:150px; height: auto;">
+</div>
+ 
+<div style="text-align:center;
+ display: flex;
+ justify-content: space-around;
+ align-content: center;
+ text-decoration: none;
+ font-color: red;
+ padding: 10px 20px;
+ margin: 0 10px;
+ font-size: 1.2rem;">
+
+ 
+ <a style="padding-right: 20px; display: flex;
+ justify-content: space-around;
+ align-items: center;
+ text-decoration: none;
+ font-color: red;
+ padding: 10px 20px;
+ margin: 0 10px;
+ border-bottom: 2px solid orange;
+ border-radius: 50%;
+ font-size: 1.2rem;"href="dwarika bigha.html">Home</a>
+ 
+
+ <a style="padding-right: 20px; display: flex;
+ justify-content: space-around;
+ align-items: center;
+ text-decoration: none;
+ font-color: red;
+ padding: 10px 20px;
+ margin: 0 10px;
+ border-bottom: 2px solid orange;
+ border-radius: 50%;
+ font-size: 1.2rem;"href="countdown.html">Notice</a>
+
+
+ <a style="padding-right: 20px;  display: flex;
+ justify-content: space-around;
+ align-items: center;
+ text-decoration: none;
+ font-color: red;
+ padding: 10px 20px;
+ margin: 0 10px;
+ border-bottom: 2px solid orange;
+ border-radius: 50%;
+ font-size: 1.2rem;"href="countdown.html">Gallery</a> 
+
+
+ <a style="padding-right: 20px; display: flex;
+ justify-content: space-around;
+ align-items: center;
+ text-decoration: none;
+ font-color: red;
+ padding: 10px 20px;
+ margin: 0 10px;
+ border-bottom: 2px solid orange;
+ border-radius: 50%;
+ font-size: 1.2rem;"href="weather.html">Weather</a>
+
+
+ <a style="padding-right: 20px; display: flex;
+ justify-content: space-around;
+ align-items: center;
+ text-decoration: none;
+ font-color: red;
+ padding: 10px 20px;
+ margin: 0 10px;
+ border-bottom: 2px solid orange;
+ border-radius: 50%;
+ font-size: 1.2rem;"href="location.html">Location</a>
+
+
+ <a style="padding-right: 20px; display: flex;
+ justify-content: space-around;
+ align-items: center;
+ text-decoration: none;
+ font-color: red;
+ padding: 10px 20px;
+ margin: 0 10px;
+ border-bottom: 2px solid orange;
+ border-radius: 50%;
+ font-size: 1.2rem;"href="countdown.html">Calender</a>
+
+ <a style="padding-right: 20px; display: flex;
+ justify-content: space-around;
+ align-items: center;
+ text-decoration: none;
+ font-color: red;
+ padding: 10px 20px;
+ margin: 0 10px;
+ border-bottom: 2px solid orange;
+ border-radius: 50%;
+ font-size: 1.2rem;" href="google form.html">Help</a>
+
+
+ <a style="padding-right: 20px; display: flex;
+ justify-content: space-around;
+ align-items: center;
+ text-decoration: none;
+ font-color: red;
+ padding: 10px 20px;
+ margin: 0 10px;
+ border-bottom: 2px solid orange;
+ border-radius: 50%;
+ font-size: 1.2rem;"href="about.html">About</a>
+
+
+<a style="padding-right: 20px; display: flex;
+ justify-content: space-around;
+ align-items: center;
+ text-decoration: none;
+ font-color: red;
+ padding: 10px 20px;
+ margin: 0 10px;
+ border-bottom: 2px solid orange;
+ border-radius: 50%;
+ font-size: 1.2rem;
+ transition: all 0.3s ease;
+ "href="about.html">Latest News</a>
+
+ <a style="padding-right: 20px; display: flex;
+ justify-content: space-around;
+ align-items: center;
+ text-decoration: none;
+ font-color: red;
+ padding: 10px 20px;
+ margin: 0 10px;
+ border-bottom: 2px solid orange;
+ border-radius: 50%;
+ font-size: 1.2rem;
+ transition: all 0.3s ease;
+ "href="index.html"> Your other website</a>
+
+
+</div>
+
+
+
+<h1 style="font-size:50px;text-align:center;padding-bottom: auto; height: 15%;">WELCOME TO DWARIKA BIGHA.fun</h1>
+
+<marquee>
+<font size="5" color="red" background-color: red;><i>🏡 Dwarika Bigha mein aapka hardik swagat hai 🌿 | 🧡 Hamara Gaon • Hamari Pehchaan • Hamara Gaurav | 🏠 Parampara 🤝 Pragati 📈 aur Apnapan ka Sangam | 🙏 Aaiye janiye hamare gaon ki 📜 Sanskriti, 🏛️ Itihaas aur 🚜 Vikas ki kahani | 🌾 Swachh • Sundar • Viksit Dwarika Bigha ki ore ek kadam | 🌳 Jahan Prakriti aur Samuday milkar ek sundar bhavishya banate hain ✨</a>
+</marquee>
+
+
+<p style="font-size:20px;text-align:center;line-height: 30px;margin-bottom: 50px;">Dwarika Bigha is more than just a village—it is a place rich in culture, traditions, values, and community spirit. This website has been created to represent the identity and heritage of Dwarika Bigha while connecting people with information about the village and its development.<br>
+
+Here, you can explore the history, local lifestyle, important places, traditions, and everyday life that make Dwarika Bigha special. The village reflects the strength of togetherness, respect for culture, and a vision for progress while staying connected to its roots</p>
+
+<div style="text-align:center;"><a style="font-size:20px;text-decoration: none; background-color: red; padding: 15px 35px 15px 35px;color: white;"text-align:center; href="detail information.html">KNOW MORE</a>
+
+<hr style="width: 100%; height: 10%;">
+
+<h1 style="font-size:45px;text-align:center; height: 10%;">Recently uploaded images</h1>
+
+<marquee>
+<img style="width: 276px;" src="saurav.jpg">
+<img style="width: 359px;" src="suraj.jpg">
+<img style="width: 266px;" src="sauav 2.jpg">
+<img style="width: 210px;" src="me.jpg">
+</marquee>
+<h1 style="font-size:45px; height: 10%; text-align:center;">KURMI VIBES😎😎</h1>
+
+<div>
+   <video style="width: 300px;length: 100px;" src="nitish1.mp4" controls />
+</div>
+<h1 style="font-size:45px; height: 10%; text-align:center;">OUR CAPITAL CITY🌆:- PATNA 🥰</h1>
+<div>
+    <video style="width: 300px;length: 100px;" src="Drone.mp4" controls />
+</div>
+
+
+
+<style>
+.whatsapp_float{
+position:fixed;
+bottom:40px;
+right:20px;
+size: 80px;
+}
+</style>
+
+<div class="whatsapp_float">
+<a href="https://wa.me/919279078403" target="_blank"><img style="width: 100px;" src='icon3.png' width=50px class="whatsapp_float_btn"/></a>
+</div>
+
+
+<!DOCKTYPE html>
+<html lang="en">
+<head>
+<title>Footer design</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/
+ libs/font-awesome/5.15.1/css/all.min.css">
+
+ <style>
+    @import url('https://fonts.googleapis.com/css2?family7=Poppins:wght@300;400;500;600;700&display=swap');
+
+body{
+    line-height: 1.15;
+    font-family: 'Poppins'; sans-serif;
+}
+
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+
+.container{
+    max-width: 1170px;
+    margin: auto;
+}
+
+.row{
+    display: flex;
+    flex-wrap: wrap;
+}
+
+
+ul{
+    list-style:none;
+
+}
+
+.footer{
+    background-color: #24262b;
+    padding: 70px 0px;
+}
+ .footer-col{
+    width: 25%;
+    padding: 0px 15px;
+
+ }
+ .footer-col h4{
+    font-size: 18px;
+    color: #ffffff;
+    text-transform: capitalize;
+    margin-bottom: 35px;
+    font-weight: 500;
+    position: relative;
+
+
+ }
+ .footer-col h4::before{
+    content: '';
+    position: absolute;
+    left: 95px;
+    bottom: -6px;
+    background-color: #e91e63;
+    height: 2px;
+    box-sizing: border-box;
+    width: 50px;
+ }
+ .footer-col ul li:not(:last-child){
+    margin-bottom: 10px;
+ }
+ .footer-col ul li a{
+    font-size: 16px;
+    text-transform: capitalize;
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 300;
+    color: #bbbbbb;
+    display: block;
+    transition: all 0.3s ease;
+ }
+ .footer-col ul li a:hover{
+    color: #ffffff;
+    padding-left: 8px;
+ }
+ .footer-col .social-links a{
+    display: inline-block;
+    height: 40px;
+    width40px
+    background-color: rgba(255, 255, 255, 0.2);
+    margin: 0 10px 10px 0;
+    text-align: center;
+    line-height: 40px;
+    border-radius: 50%;
+    color: #ffffff;
+    transition: all 0.3s ease;
+
+ }
+ .footer-col .social-links a:hover{
+    color: #24262b;
+    background-color: #ffffff;
+
+ }
+
+ /*responsive*/
+ @media(max-width: 767px){
+    .footer-col{ 
+        width: 50%;
+        margin-bottom: 30px;
+
+ }
+ } 
+ @media(max-width: 574px){
+    .footer-col{ 
+        width: 100%;
+        
+
+ }
+ } 
+</style>
+</head>
+<body>
+    
+<footer class="footer"> 
+  <div class="container">
+    <div class="row">
+        <div class="footer-col">
+          <h4>Our Team</h4>
+          <ul>
+                  <li><a href="#">About us</li>
+                  <li><a href="#">Affiliation</li>
+                  <li><a href="#">Our service</li>
+                  <li><a href="#">Privacy policy</li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Get Help</h4>
+          <ul>
+            
+            <li><a href="#">FAQ</li>
+            <li><a href="#">Hang tight</li>
+             <li><a href="#">Get Help instantly</li>
+             <li><a href="#">Photo upload problem</li>
+                            
+          </ul>
+      </div>
+
+
+        <div class="footer-col">
+          <h4>Online shop</h4>
+          <ul>
+              <li><a href="ecom.html">Shoes</a></li>
+              <li><a href="ecom.html">Flower pots</a></li>
+              <li><a href="ecom.html">Wall Hanger</a></li>
+              <li><a href="ecom.html">Wall Decoration</a></li>
+          </ul>
+      </div>
+
+    <div class="footer-col">
+      <h4>Follow us</h4>
+       <div class="social-link">
+         <a href="#"><i class="fab fa-facebook-f"></i></a>
+         <a href="#"><i class="fab fa-twitter"></i></a>
+         <a href="#"><i class="fab fa-instagram"></i></a>
+         <a href="#"><i class="fab fa-linked-in"></i></a>
+          </div> 
+      </div>
+    </div> 
+ </div> 
+
+       <div class="footer-bottom" style="color: white;" >
+          
+            <p1>Copyright &copy;2026; Designed by <span class="designer">Hardik patel</p>
+       </div>  
+</footer>
+
+
+</style>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
